@@ -11,6 +11,12 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+
+  {
+    rules: {
+      "no-unused-wars": "warn",
+    },
+  },
 ]);
 
 export default eslintConfig;
