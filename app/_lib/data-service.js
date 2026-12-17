@@ -8,6 +8,9 @@ import { cacheLife } from "next/cache";
 // GET
 
 export async function getCabin(id) {
+  "use cache";
+  cacheLife("days");
+
   const { data, error } = await supabase.from("cabins").select("*").eq("id", id).single();
 
   // For testing
