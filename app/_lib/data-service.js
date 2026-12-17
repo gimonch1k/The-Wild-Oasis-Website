@@ -2,6 +2,7 @@ import { eachDayOfInterval } from "date-fns";
 
 import { supabase } from "./supabase";
 import { notFound } from "next/navigation";
+import { cacheLife } from "next/cache";
 
 /////////////
 // GET
@@ -31,6 +32,9 @@ export async function getCabinPrice(id) {
 }
 
 export const getCabins = async function () {
+  "use cache";
+  cacheLife("hours");
+
   const { data, error } = await supabase
     .from("cabins")
     .select("id, name, maxCapacity, regularPrice, discount, image")
